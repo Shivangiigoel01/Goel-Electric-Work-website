@@ -49,7 +49,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 if(!cinema || !canvas){
     // markup missing — site was visible from the start
     document.dispatchEvent(new CustomEvent("gew:siteVisible"));
-} else if(hasSeenIntro() || reduceMotion || !supportsWebGL()){
+} else if(reduceMotion || !supportsWebGL()){
     skipStraightToSite();
 } else {
     document.body.classList.add("intro-active");
@@ -92,16 +92,22 @@ async function runCinematic(){
 
     if(loadingEl) loadingEl.style.display = "none";
 
+    // Phones have much weaker GPUs than laptops — the depth-of-field pass in
+    // particular is expensive and was the main cause of choppy, half-loaded
+    // playback and blocky pixelation on mobile. Detect it once and trim the
+    // render pipeline instead of running the full desktop-grade effect chain.
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(window.innerWidth, window.innerHeight) < 620;
+
     /* ---------------------------------------------------------------- */
     /* Renderer / Scene / Camera                                        */
     /* ---------------------------------------------------------------- */
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 1.6));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.92;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = isMobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
     const fogColor = new THREE.Color(0x0a1830);
@@ -191,7 +197,7 @@ async function runCinematic(){
     const sunLight = new THREE.DirectionalLight(0xffd9a0, 0);
     sunLight.position.set(40, -60, -600);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(1024, 1024);
+    sunLight.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024);
     sunLight.shadow.camera.near = 10;
     sunLight.shadow.camera.far = 900;
     sunLight.shadow.camera.left = -120;
@@ -628,15 +634,20 @@ async function runCinematic(){
     composer.addPass(new RenderPass(scene, camera));
 
     const bloomPass = new UnrealBloomPass(
-        new THREE.Vector2(window.innerWidth, window.innerHeight), 0.5, 0.55, 0.42
+        new THREE.Vector2(window.innerWidth, window.innerHeight), isMobile ? 0.38 : 0.5, 0.55, 0.42
     );
     composer.addPass(bloomPass);
 
-    const bokehPass = new BokehPass(scene, camera, {
+    // Depth-of-field is the single most expensive pass in this pipeline and
+    // was the main reason the intro stuttered / never finished loading
+    // smoothly on phones. Skip it on mobile; everything else (the sunbeam,
+    // glow, colour grading) still reads fine without it at phone viewing
+    // distances.
+    const bokehPass = isMobile ? null : new BokehPass(scene, camera, {
         focus: 500, aperture: 0.00004, maxblur: 0.006,
         width: window.innerWidth, height: window.innerHeight
     });
-    composer.addPass(bokehPass);
+    if(bokehPass) composer.addPass(bokehPass);
 
     const vignetteShader = {
         uniforms: { tDiffuse: { value: null }, uStrength: { value: 0.5 } },
@@ -660,16 +671,32 @@ async function runCinematic(){
     vignettePass.renderToScreen = true;
     composer.addPass(vignettePass);
 
-    function resize(){
+    let lastW = window.innerWidth, lastH = window.innerHeight;
+    let resizeRAF = null;
+    function applyResize(){
         const w = window.innerWidth, h = window.innerHeight;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
         composer.setSize(w, h);
         if(typeof bloomPass.setSize === "function") bloomPass.setSize(w, h);
-        if(typeof bokehPass.setSize === "function") bokehPass.setSize(w, h);
+        if(bokehPass && typeof bokehPass.setSize === "function") bokehPass.setSize(w, h);
+        lastW = w; lastH = h;
     }
-    resize();
+    function resize(){
+        // Mobile browsers fire resize events when the address bar
+        // shows/hides on scroll — a pure height change under ~120px with no
+        // width change isn't a real layout change and was causing a visible
+        // jump/zoom mid-playback. Ignore those; still react to real
+        // resizes (orientation change, actual window resize).
+        const w = window.innerWidth, h = window.innerHeight;
+        const widthChanged = w !== lastW;
+        const heightChanged = Math.abs(h - lastH) > 120;
+        if(!widthChanged && !heightChanged) return;
+        if(resizeRAF) cancelAnimationFrame(resizeRAF);
+        resizeRAF = requestAnimationFrame(applyResize);
+    }
+    applyResize();
     window.addEventListener("resize", resize);
 
     /* ---------------------------------------------------------------- */
@@ -779,7 +806,7 @@ async function runCinematic(){
             const halfBase = THREE.MathUtils.degToRad(baseFov) / 2;
             const targetHalfHFov = Math.atan(Math.tan(halfBase) * REFERENCE_ASPECT);
             const compensatedHalfVFov = Math.atan(Math.tan(targetHalfHFov) / aspect);
-            camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(compensatedHalfVFov) * 2, baseFov, 100);
+            camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(compensatedHalfVFov) * 2, baseFov, 82);
         } else {
             camera.fov = baseFov;
         }
@@ -874,11 +901,13 @@ async function runCinematic(){
 
         // depth of field: wide + soft during the establishing shot, a touch
         // shallower once we're close among the equipment, gently settling
-        // for the final hero reveal
-        const dist = camera.position.distanceTo(tmpCamLook);
-        bokehPass.uniforms["focus"].value = dist;
-        const closeUp = ease01(sec, 4.2, 5.6) * (1 - ease01(sec, 7.6, 9.0));
-        bokehPass.uniforms["aperture"].value = THREE.MathUtils.lerp(0.000025, 0.00007, closeUp);
+        // for the final hero reveal (desktop only — skipped on mobile)
+        if(bokehPass){
+            const dist = camera.position.distanceTo(tmpCamLook);
+            bokehPass.uniforms["focus"].value = dist;
+            const closeUp = ease01(sec, 4.2, 5.6) * (1 - ease01(sec, 7.6, 9.0));
+            bokehPass.uniforms["aperture"].value = THREE.MathUtils.lerp(0.000025, 0.00007, closeUp);
+        }
 
         // logo card-in — held a beat before the fade to the site
         if(sec >= 7.7 && logoOverlay && !logoOverlay.classList.contains("show")){
