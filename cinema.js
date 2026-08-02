@@ -18,6 +18,7 @@ const cinema = document.getElementById("cinema");
 const canvas = document.getElementById("cinema-canvas");
 const loadingEl = document.getElementById("cinema-loading");
 const skipBtn = document.getElementById("skipIntro");
+const soundBtn = document.getElementById("soundToggle");
 const logoOverlay = document.getElementById("logoOverlay");
 
 function hasSeenIntro(){
@@ -72,6 +73,10 @@ function endIntro(){
     markIntroSeen();
     document.body.classList.remove("intro-active");
     document.dispatchEvent(new CustomEvent("gew:siteVisible"));
+    if(window.GEWAudio){
+        window.GEWAudio.stopPad(1.1);
+        window.GEWAudio.chime(0.07);
+    }
     if(cinema){
         cinema.classList.add("fade-out");
         setTimeout(() => cinema.remove(), FADE_SECONDS * 1000 + 100);
@@ -80,6 +85,17 @@ function endIntro(){
 
 if(skipBtn){
     skipBtn.addEventListener("click", endIntro);
+}
+
+if(soundBtn && window.GEWAudio){
+    window.GEWAudio.armAutoResume();
+    soundBtn.addEventListener("click", () => {
+        const isMuted = window.GEWAudio.toggleMute();
+        soundBtn.setAttribute("aria-pressed", String(isMuted));
+        soundBtn.innerHTML = isMuted
+            ? '<i class="fa-solid fa-volume-xmark"></i>'
+            : '<i class="fa-solid fa-volume-high"></i>';
+    });
 }
 
 async function runCinematic(){
@@ -777,6 +793,7 @@ async function runCinematic(){
     }
 
     let fanSpinning = false;
+    const soundFired = { shimmer: false, inverter: false, battery: false, stabilizer: false, reveal: false, logo: false };
     let fanSpeed = 0;
     const swayNoise = { x: Math.random() * 100, y: Math.random() * 100 };
 
@@ -857,6 +874,10 @@ async function runCinematic(){
         sunbeam.material.opacity = beamStrength * 0.6;
         sunbeamCore.material.opacity = beamStrength * 0.85;
         sunbeamPool.material.opacity = beamStrength * 0.7;
+        if(!soundFired.shimmer && sec >= 3.4 && window.GEWAudio){
+            soundFired.shimmer = true;
+            window.GEWAudio.shimmer(1.6);
+        }
 
         // panels glow as sunlight reaches the roof
         const panelsOn = ease01(sec, 4.0, 4.8);
@@ -883,6 +904,12 @@ async function runCinematic(){
         stabilizerNode.mat.emissiveIntensity = 0.16 + activationPulse(sec, arriveStabilizer) * 2.1;
         stabilizerDial.material.emissiveIntensity = activationPulse(sec, arriveStabilizer) * 1.6;
 
+        if(window.GEWAudio){
+            if(!soundFired.inverter && sec >= arriveInverter){ soundFired.inverter = true; window.GEWAudio.spark(1.0); }
+            if(!soundFired.battery && sec >= arriveBattery){ soundFired.battery = true; window.GEWAudio.spark(0.85); }
+            if(!soundFired.stabilizer && sec >= arriveStabilizer){ soundFired.stabilizer = true; window.GEWAudio.spark(1.15); }
+        }
+
         // windows + interior light + fan — power finally reaches the house
         let windowAvg = 0;
         windows.forEach((w, i) => {
@@ -893,6 +920,11 @@ async function runCinematic(){
         });
         windowAvg /= windows.length;
         interiorLight.intensity = windowAvg * 55;
+        if(!soundFired.reveal && sec >= 6.8 && window.GEWAudio){
+            soundFired.reveal = true;
+            window.GEWAudio.whoosh(0.09, 1.2);
+            window.GEWAudio.swellPad(0.07, 1.6);
+        }
 
         if(sec > 7.0) fanSpinning = true;
         const fanTarget = fanSpinning ? 3.6 : 0;
@@ -912,6 +944,10 @@ async function runCinematic(){
         // logo card-in — held a beat before the fade to the site
         if(sec >= 7.7 && logoOverlay && !logoOverlay.classList.contains("show")){
             logoOverlay.classList.add("show");
+            if(!soundFired.logo && window.GEWAudio){
+                soundFired.logo = true;
+                window.GEWAudio.chime(0.08);
+            }
         }
     }
 
@@ -925,6 +961,13 @@ async function runCinematic(){
     /* ---------------------------------------------------------------- */
     const clock = new THREE.Clock();
     let rafId = null;
+
+    if(window.GEWAudio){
+        window.GEWAudio.armAutoResume();
+        window.GEWAudio.resume();
+        window.GEWAudio.startPad(2.8);
+        window.GEWAudio.whoosh(0.09, 1.1);
+    }
 
     function tick(){
         const delta = Math.min(clock.getDelta(), 0.05);

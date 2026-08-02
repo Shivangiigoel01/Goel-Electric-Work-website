@@ -200,6 +200,34 @@ a{ color:inherit; }
 
 #skipIntro:hover{ background:rgba(247,249,252,0.22); }
 
+#soundToggle{
+    position:absolute;
+    bottom:28px;
+    right:150px;
+    z-index:4;
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(247,249,252,0.12);
+    border:1px solid rgba(247,249,252,0.35);
+    color:#f7f9fc;
+    font-size:14px;
+    border-radius:50%;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:0.25s var(--ease);
+}
+
+#soundToggle:hover{ background:rgba(247,249,252,0.22); }
+#soundToggle[aria-pressed="true"]{ color:rgba(247,249,252,0.55); }
+
+@media (max-width:520px){
+    #soundToggle{ right:auto; left:20px; bottom:24px; }
+    #skipIntro{ right:20px; bottom:24px; padding:9px 16px; font-size:12px; }
+}
+
 body.intro-active{ overflow:hidden; height:100vh; }
 body.intro-active #site{ visibility:hidden; }
 
