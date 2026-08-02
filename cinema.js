@@ -95,6 +95,22 @@ if(soundBtn && window.GEWAudio){
         soundBtn.innerHTML = isMuted
             ? '<i class="fa-solid fa-volume-xmark"></i>'
             : '<i class="fa-solid fa-volume-high"></i>';
+        soundBtn.classList.remove("needs-tap");
+    });
+
+    // Some browsers block audio from starting until the visitor taps
+    // anywhere — turn that into an inviting little pulse on the sound
+    // button instead of leaving it silently broken. Clears itself the
+    // instant audio actually starts, from a tap anywhere on the page.
+    setTimeout(() => {
+        const ctx = window.GEWAudio.ctx;
+        if(ctx && ctx.state !== "running" && !introEnded){
+            soundBtn.classList.add("needs-tap");
+        }
+    }, 900);
+    const clearTapHint = () => soundBtn.classList.remove("needs-tap");
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
+        window.addEventListener(evt, clearTapHint, { passive: true, capture: true });
     });
 }
 

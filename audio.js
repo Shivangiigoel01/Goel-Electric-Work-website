@@ -50,15 +50,17 @@
         },
 
         // Browsers require a user gesture before audio can play with sound.
-        // We try to start immediately, and if that's blocked, the very first
-        // tap/click/key anywhere on the page — including "Skip intro" or
-        // just scrolling — quietly unlocks it for whatever's left.
+        // We try to start immediately, and if that's blocked, the very
+        // first tap/click/key *anywhere* on the page quietly unlocks it for
+        // whatever's left — capture phase + a broad event list so it fires
+        // no matter what element is tapped first.
         armAutoResume(){
             if(this._resumeArmed) return;
             this._resumeArmed = true;
             const tryResume = () => this.resume();
-            ["pointerdown", "keydown", "touchstart"].forEach(evt => {
-                window.addEventListener(evt, tryResume, { passive: true });
+            ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach(evt => {
+                window.addEventListener(evt, tryResume, { passive: true, capture: true });
+                document.addEventListener(evt, tryResume, { passive: true, capture: true });
             });
         },
 

@@ -223,6 +223,36 @@ a{ color:inherit; }
 #soundToggle:hover{ background:rgba(247,249,252,0.22); }
 #soundToggle[aria-pressed="true"]{ color:rgba(247,249,252,0.55); }
 
+#soundToggle.needs-tap{
+    animation:gew-sound-pulse 1.6s ease-out infinite;
+}
+#soundToggle.needs-tap::after{
+    content:"Tap for sound";
+    position:absolute;
+    bottom:48px;
+    right:0;
+    white-space:nowrap;
+    background:rgba(8,16,32,0.85);
+    color:#f7f9fc;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    padding:6px 12px;
+    border-radius:8px;
+    pointer-events:none;
+    opacity:0;
+    animation:gew-tap-label 2.4s ease-in-out 0.3s 2;
+}
+@keyframes gew-sound-pulse{
+    0%{ box-shadow:0 0 0 0 rgba(247,216,115,0.55); }
+    70%{ box-shadow:0 0 0 14px rgba(247,216,115,0); }
+    100%{ box-shadow:0 0 0 0 rgba(247,216,115,0); }
+}
+@keyframes gew-tap-label{
+    0%, 100%{ opacity:0; transform:translateY(4px); }
+    15%, 75%{ opacity:1; transform:translateY(0); }
+}
+
 @media (max-width:520px){
     #soundToggle{ right:auto; left:20px; bottom:24px; }
     #skipIntro{ right:20px; bottom:24px; padding:9px 16px; font-size:12px; }
