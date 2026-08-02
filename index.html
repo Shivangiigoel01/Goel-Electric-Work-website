@@ -36,6 +36,7 @@
          instead of a broken-image icon so the page never looks unfinished. -->
     <script src="img-fallback.js"></script>
     <script src="audio.js"></script>
+    <script src="theme-lang.js"></script>
 
     <!-- ============================================= -->
     <!-- CINEMATIC INTRO — real-time 3D short film       -->
@@ -77,17 +78,27 @@
             <h2>Goel Electric Work</h2>
         </div>
 
+        <div class="header-controls">
+            <button id="themeToggle" class="icon-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="langToggle" class="lang-toggle" type="button" aria-label="हिंदी में पढ़ें" aria-pressed="false">
+                <i class="fa-solid fa-language"></i>
+                <span>हिंदी</span>
+            </button>
+        </div>
+
         <button id="navToggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
 
         <nav id="siteNav">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" data-hi="होम">Home</a></li>
+                <li><a href="#about" data-hi="हमारे बारे में">About</a></li>
+                <li><a href="#products" data-hi="उत्पाद">Products</a></li>
+                <li><a href="#services" data-hi="सेवाएं">Services</a></li>
+                <li><a href="#contact" data-hi="संपर्क करें">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -96,18 +107,18 @@
     <section id="home" class="hero">
         <div class="hero-inner">
             <div class="hero-content reveal-up">
-                <p class="eyebrow">Chandausi's Power Backup Specialists</p>
+                <p class="eyebrow" data-hi="चंदौसी के पावर बैकअप विशेषज्ञ">Chandausi's Power Backup Specialists</p>
                 <h1>Goel Electric Work</h1>
-                <p class="tagline">Bijli ka Bharosa, Humara Wada ⚡</p>
-                <p class="hero-desc">
+                <p class="tagline" data-hi="बिजली का भरोसा, हमारा वादा ⚡">Bijli ka Bharosa, Humara Wada ⚡</p>
+                <p class="hero-desc" data-hi="50+ वर्षों से घर, दुकान और व्यवसाय के लिए भरोसेमंद सोलर, इन्वर्टर, बैटरी और स्टेबलाइज़र समाधान — असली उत्पाद, विशेषज्ञ इंस्टॉलेशन और डोरस्टेप सपोर्ट के साथ।">
                     50+ saal se ghar, shop aur business ke liye trusted solar, inverter,
                     battery aur stabilizer solutions — genuine products, expert installation
                     aur doorstep support ke saath.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#contact" class="btn">Free Consultation Lein</a>
-                    <a href="tel:+919927051646" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> Call Now</a>
+                    <a href="#contact" class="btn" data-hi="मुफ़्त सलाह लें">Free Consultation Lein</a>
+                    <a href="tel:+919927051646" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> <span data-hi="अभी कॉल करें">Call Now</span></a>
                 </div>
             </div>
 
@@ -117,7 +128,7 @@
                 </div>
                 <div class="hero-badge">
                     <i class="fa-solid fa-award"></i>
-                    <span>50+ Years Experience</span>
+                    <span data-hi="50+ वर्षों का अनुभव">50+ Years Experience</span>
                 </div>
             </div>
         </div>
@@ -125,15 +136,15 @@
         <div class="stats">
             <div>
                 <h2 class="counter" data-target="50">0+</h2>
-                <p>Years Experience</p>
+                <p data-hi="वर्षों का अनुभव">Years Experience</p>
             </div>
             <div>
                 <h2 class="counter" data-target="5000">0+</h2>
-                <p>Happy Customers</p>
+                <p data-hi="खुश ग्राहक">Happy Customers</p>
             </div>
             <div>
                 <h2 class="counter" data-target="10000">0+</h2>
-                <p>Installations in KW</p>
+                <p data-hi="किलोवाट इंस्टॉलेशन">Installations in KW</p>
             </div>
         </div>
     </section>
@@ -142,38 +153,38 @@
         <div class="trust-strip">
             <div class="trust-card reveal-up">
                 <i class="fa-solid fa-shield-halved"></i>
-                <h3>Genuine Products</h3>
-                <p>Trusted brands aur authentic solutions ke saath reliable performance.</p>
+                <h3 data-hi="असली उत्पाद">Genuine Products</h3>
+                <p data-hi="भरोसेमंद ब्रांड्स और असली समाधान के साथ विश्वसनीय प्रदर्शन।">Trusted brands aur authentic solutions ke saath reliable performance.</p>
             </div>
             <div class="trust-card reveal-up" style="--delay:0.08s">
                 <i class="fa-solid fa-house-medical"></i>
-                <h3>Doorstep Support</h3>
-                <p>Repair, service aur guidance ghar par hi milti hai.</p>
+                <h3 data-hi="डोरस्टेप सपोर्ट">Doorstep Support</h3>
+                <p data-hi="मरम्मत, सर्विस और सलाह अब घर बैठे ही मिलती है।">Repair, service aur guidance ghar par hi milti hai.</p>
             </div>
             <div class="trust-card reveal-up" style="--delay:0.16s">
                 <i class="fa-solid fa-screwdriver-wrench"></i>
-                <h3>Expert Installation</h3>
-                <p>Professional installation aur smart setup ke saath long-term reliability.</p>
+                <h3 data-hi="विशेषज्ञ इंस्टॉलेशन">Expert Installation</h3>
+                <p data-hi="पेशेवर इंस्टॉलेशन और स्मार्ट सेटअप के साथ लंबे समय तक भरोसेमंद प्रदर्शन।">Professional installation aur smart setup ke saath long-term reliability.</p>
             </div>
             <div class="trust-card reveal-up" style="--delay:0.24s">
                 <i class="fa-solid fa-tags"></i>
-                <h3>Transparent Pricing</h3>
-                <p>Clear quotes, honest rates aur no hidden charges.</p>
+                <h3 data-hi="पारदर्शी मूल्य">Transparent Pricing</h3>
+                <p data-hi="स्पष्ट कोटेशन, ईमानदार दरें और कोई छुपा हुआ शुल्क नहीं।">Clear quotes, honest rates aur no hidden charges.</p>
             </div>
         </div>
     </section>
 
     <!-- About -->
     <section id="about">
-        <p class="eyebrow center">Our Story</p>
-        <h2>About Goel Electric Work</h2>
+        <p class="eyebrow center" data-hi="हमारी कहानी">Our Story</p>
+        <h2 data-hi="गोयल इलेक्ट्रिक वर्क के बारे में">About Goel Electric Work</h2>
 
         <div class="timeline">
             <div class="timeline-item reveal-up">
                 <span class="timeline-mark">1</span>
                 <div>
-                    <h3>Our Legacy</h3>
-                    <p>Welcome to <b>Goel Electric Work</b>, a trusted name in Inverters, Batteries,
+                    <h3 data-hi="हमारी विरासत">Our Legacy</h3>
+                    <p data-hi-html="गोयल इलेक्ट्रिक वर्क में आपका स्वागत है — जो पिछले &lt;b&gt;50 से अधिक वर्षों&lt;/b&gt; से इन्वर्टर, बैटरी, स्टेबलाइज़र और सोलर समाधान में एक भरोसेमंद नाम है। हमारी यात्रा &lt;b&gt;श्री नानक चंद्र गोयल&lt;/b&gt; की सोच, समर्पण और मेहनत से शुरू हुई, जिन्होंने ईमानदारी, प्रतिबद्धता और ग्राहकों को भरोसेमंद पावर समाधान देने के जुनून के साथ इस व्यवसाय की नींव रखी।">Welcome to <b>Goel Electric Work</b>, a trusted name in Inverters, Batteries,
                         Stabilizers and Solar Solutions for more than <b>50 years</b>. Our journey began
                         with the vision, dedication and hard work of <b>Shree Nanak Chandra Goel</b>,
                         who established this business with honesty, commitment and a passion for
@@ -183,8 +194,8 @@
             <div class="timeline-item reveal-up" style="--delay:0.1s">
                 <span class="timeline-mark">2</span>
                 <div>
-                    <h3>Our Foundation</h3>
-                    <p>Over the decades, we have earned the trust of thousands of customers by providing
+                    <h3 data-hi="हमारी नींव">Our Foundation</h3>
+                    <p data-hi="दशकों से हमने केवल असली उत्पाद, पारदर्शी मूल्य और भरोसेमंद बिक्री के बाद सेवा देकर हज़ारों ग्राहकों का विश्वास जीता है। हमारा व्यवसाय अल्पकालिक मुनाफ़े की बजाय गुणवत्ता, ईमानदारी, ग्राहक संतुष्टि और दीर्घकालिक रिश्तों पर आधारित है।">Over the decades, we have earned the trust of thousands of customers by providing
                         only genuine products, transparent pricing and dependable after-sales service.
                         Our business is built on quality, integrity, customer satisfaction and long-term
                         relationships rather than short-term profits.</p>
@@ -193,8 +204,8 @@
             <div class="timeline-item reveal-up" style="--delay:0.2s">
                 <span class="timeline-mark">3</span>
                 <div>
-                    <h3>Carrying Forward the Legacy</h3>
-                    <p>Today, the legacy is proudly carried forward by <b>Mr. Anshul Goel</b>, who
+                    <h3 data-hi="विरासत को आगे बढ़ाते हुए">Carrying Forward the Legacy</h3>
+                    <p data-hi-html="आज इस विरासत को &lt;b&gt;श्री अंशुल गोयल&lt;/b&gt; गर्व के साथ आगे बढ़ा रहे हैं, जो उसी ईमानदारी, समर्पण और व्यावसायिकता के साथ हर ग्राहक की सेवा कर रहे हैं, और उन्हीं मूल्यों के साथ हमारी सेवाओं का विस्तार कर रहे हैं जिन्होंने पिछले पचास वर्षों से इस व्यवसाय को परिभाषित किया है।">Today, the legacy is proudly carried forward by <b>Mr. Anshul Goel</b>, who
                         continues to serve every customer with the same honesty, dedication and
                         professionalism, while expanding our services under the values that have
                         defined this business for five decades.</p>
@@ -205,134 +216,134 @@
         <div class="directors">
             <div class="director-card reveal-up">
                 <img src="gallery/nanak.jpeg" alt="Shree Nanak Chandra Goel" onerror="gewImgFallback(this,'Nanak Chandra Goel','photo')">
-                <h3>Shree Nanak Chandra Goel</h3>
-                <p>Founder</p>
+                <h3 data-hi="श्री नानक चंद्र गोयल">Shree Nanak Chandra Goel</h3>
+                <p data-hi="संस्थापक">Founder</p>
             </div>
             <div class="director-card reveal-up" style="--delay:0.1s">
                 <img src="gallery/anshul.jpeg" alt="Mr. Anshul Goel" onerror="gewImgFallback(this,'Anshul Goel','photo')">
-                <h3>Mr. Anshul Goel</h3>
-                <p>Managing Director</p>
+                <h3 data-hi="श्री अंशुल गोयल">Mr. Anshul Goel</h3>
+                <p data-hi="प्रबंध निदेशक">Managing Director</p>
             </div>
         </div>
     </section>
 
     <!-- Products -->
     <section id="products">
-        <p class="eyebrow center">What We Offer</p>
-        <h2>Our Products</h2>
+        <p class="eyebrow center" data-hi="हम क्या प्रदान करते हैं">What We Offer</p>
+        <h2 data-hi="हमारे उत्पाद">Our Products</h2>
 
         <div class="card-container">
             <div class="card reveal-up">
                 <i class="fa-solid fa-solar-panel"></i>
-                <h3>Solar Panels</h3>
-                <p>Reliable solar power solutions for homes, shops and businesses.</p>
+                <h3 data-hi="सोलर पैनल">Solar Panels</h3>
+                <p data-hi="घर, दुकान और व्यवसाय के लिए भरोसेमंद सोलर पावर समाधान।">Reliable solar power solutions for homes, shops and businesses.</p>
             </div>
             <div class="card reveal-up" style="--delay:0.08s">
                 <i class="fa-solid fa-bolt"></i>
-                <h3>Inverters</h3>
-                <p>High performance inverters with reliable backup.</p>
+                <h3 data-hi="इन्वर्टर">Inverters</h3>
+                <p data-hi="भरोसेमंद बैकअप के साथ हाई परफॉरमेंस इन्वर्टर।">High performance inverters with reliable backup.</p>
             </div>
             <div class="card reveal-up" style="--delay:0.16s">
                 <i class="fa-solid fa-car-battery"></i>
-                <h3>Batteries</h3>
-                <p>Durable batteries with long life and excellent performance.</p>
+                <h3 data-hi="बैटरी">Batteries</h3>
+                <p data-hi="लंबी उम्र और बेहतरीन प्रदर्शन वाली मजबूत बैटरियां।">Durable batteries with long life and excellent performance.</p>
             </div>
             <div class="card reveal-up" style="--delay:0.24s">
                 <i class="fa-solid fa-plug-circle-bolt"></i>
-                <h3>Stabilizers</h3>
-                <p>Protect your appliances from voltage fluctuations.</p>
+                <h3 data-hi="स्टेबलाइज़र">Stabilizers</h3>
+                <p data-hi="अपने उपकरणों को वोल्टेज उतार-चढ़ाव से सुरक्षित रखें।">Protect your appliances from voltage fluctuations.</p>
             </div>
         </div>
 
         <div class="cta-row">
             <div class="product-cta reveal-up">
-                <h3>Right Product Chune Mein Help Chahiye?</h3>
-                <p>Hamare experts aapki need aur budget ke hisaab se perfect solar system,
+                <h3 data-hi="सही उत्पाद चुनने में मदद चाहिए?">Right Product Chune Mein Help Chahiye?</h3>
+                <p data-hi="हमारे विशेषज्ञ आपकी ज़रूरत और बजट के अनुसार सही सोलर सिस्टम, इन्वर्टर, बैटरी या स्टेबलाइज़र चुनने में आपकी मदद करेंगे।">Hamare experts aapki need aur budget ke hisaab se perfect solar system,
                     inverter, battery ya stabilizer choose karne mein madad karenge.</p>
-                <a href="#contact" class="cta-btn">Best Price Pao</a>
+                <a href="#contact" class="cta-btn" data-hi="सबसे अच्छी कीमत पाएं">Best Price Pao</a>
             </div>
 
             <div class="repair-box reveal-up" style="--delay:0.1s">
-                <h3>Immediate Repair Support Chahiye?</h3>
-                <p>Agar aapke inverter ya battery mein koi issue hai, toh hamare experienced
+                <h3 data-hi="तुरंत रिपेयर सपोर्ट चाहिए?">Immediate Repair Support Chahiye?</h3>
+                <p data-hi="अगर आपके इन्वर्टर या बैटरी में कोई खराबी है, तो हमारे अनुभवी तकनीशियन तुरंत जांच, मरम्मत और भरोसेमंद डोरस्टेप सपोर्ट देते हैं।">Agar aapke inverter ya battery mein koi issue hai, toh hamare experienced
                     technicians turant inspection, repair aur reliable doorstep support provide
                     karte hain.</p>
-                <a href="tel:+919927051646" class="repair-btn"><i class="fa-solid fa-phone"></i> Abhi Call Karein</a>
+                <a href="tel:+919927051646" class="repair-btn"><i class="fa-solid fa-phone"></i> <span data-hi="अभी कॉल करें">Abhi Call Karein</span></a>
             </div>
         </div>
     </section>
 
     <!-- Services -->
     <section id="services">
-        <p class="eyebrow center">How We Help</p>
-        <h2>Our Services</h2>
+        <p class="eyebrow center" data-hi="हम कैसे मदद करते हैं">How We Help</p>
+        <h2 data-hi="हमारी सेवाएं">Our Services</h2>
 
         <div class="service-box">
-            <div class="reveal-up"><i class="fa-solid fa-shop"></i><span>Sales</span></div>
-            <div class="reveal-up" style="--delay:0.06s"><i class="fa-solid fa-screwdriver-wrench"></i><span>Installation</span></div>
-            <div class="reveal-up" style="--delay:0.12s"><i class="fa-solid fa-toolbox"></i><span>Repair</span></div>
-            <div class="reveal-up" style="--delay:0.18s"><i class="fa-solid fa-gears"></i><span>Maintenance</span></div>
-            <div class="reveal-up" style="--delay:0.24s"><i class="fa-solid fa-car-battery"></i><span>Battery Replacement</span></div>
+            <div class="reveal-up"><i class="fa-solid fa-shop"></i><span data-hi="बिक्री">Sales</span></div>
+            <div class="reveal-up" style="--delay:0.06s"><i class="fa-solid fa-screwdriver-wrench"></i><span data-hi="इंस्टॉलेशन">Installation</span></div>
+            <div class="reveal-up" style="--delay:0.12s"><i class="fa-solid fa-toolbox"></i><span data-hi="मरम्मत">Repair</span></div>
+            <div class="reveal-up" style="--delay:0.18s"><i class="fa-solid fa-gears"></i><span data-hi="रखरखाव">Maintenance</span></div>
+            <div class="reveal-up" style="--delay:0.24s"><i class="fa-solid fa-car-battery"></i><span data-hi="बैटरी बदलना">Battery Replacement</span></div>
         </div>
     </section>
 
     <!-- How We Work -->
     <section class="process-section">
-        <p class="eyebrow center">Our Process</p>
-        <h2>How We Work</h2>
+        <p class="eyebrow center" data-hi="हमारी प्रक्रिया">Our Process</p>
+        <h2 data-hi="हम कैसे काम करते हैं">How We Work</h2>
 
         <div class="process-grid">
             <div class="process-card reveal-up">
                 <span>1</span>
-                <h3>Consultation</h3>
-                <p>Apki need, budget aur space ke hisaab se best solution recommend karte hain.</p>
+                <h3 data-hi="सलाह">Consultation</h3>
+                <p data-hi="आपकी ज़रूरत, बजट और जगह के अनुसार सबसे अच्छा समाधान सुझाते हैं।">Apki need, budget aur space ke hisaab se best solution recommend karte hain.</p>
             </div>
             <div class="process-card reveal-up" style="--delay:0.1s">
                 <span>2</span>
-                <h3>Installation</h3>
-                <p>Genuine products aur expert team ke saath fast aur safe installation provide karte hain.</p>
+                <h3 data-hi="इंस्टॉलेशन">Installation</h3>
+                <p data-hi="असली उत्पादों और विशेषज्ञ टीम के साथ तेज़ और सुरक्षित इंस्टॉलेशन देते हैं।">Genuine products aur expert team ke saath fast aur safe installation provide karte hain.</p>
             </div>
             <div class="process-card reveal-up" style="--delay:0.2s">
                 <span>3</span>
-                <h3>Support</h3>
-                <p>Repair, maintenance aur after-sales support ke saath aapka system hamesha ready rehta hai.</p>
+                <h3 data-hi="सपोर्ट">Support</h3>
+                <p data-hi="मरम्मत, रखरखाव और बिक्री के बाद सपोर्ट के साथ आपका सिस्टम हमेशा तैयार रहता है।">Repair, maintenance aur after-sales support ke saath aapka system hamesha ready rehta hai.</p>
             </div>
         </div>
     </section>
 
     <!-- Why Choose Us -->
     <section id="why">
-        <p class="eyebrow center">Why Goel Electric Work</p>
-        <h2>Why Choose Us?</h2>
+        <p class="eyebrow center" data-hi="गोयल इलेक्ट्रिक वर्क क्यों">Why Goel Electric Work</p>
+        <h2 data-hi="हमें क्यों चुनें?">Why Choose Us?</h2>
 
         <div class="card-container">
             <div class="card reveal-up">
                 <i class="fa-solid fa-award"></i>
-                <h3>50+ Years of Trust</h3>
-                <p>Serving customers with honesty, quality products and reliable service for more than five decades.</p>
+                <h3 data-hi="50+ वर्षों का भरोसा">50+ Years of Trust</h3>
+                <p data-hi="पिछले पचास वर्षों से ईमानदारी, गुणवत्तापूर्ण उत्पादों और भरोसेमंद सेवा के साथ ग्राहकों की सेवा।">Serving customers with honesty, quality products and reliable service for more than five decades.</p>
             </div>
             <div class="card reveal-up" style="--delay:0.08s">
                 <i class="fa-solid fa-certificate"></i>
-                <h3>Quality Products</h3>
-                <p>We provide genuine and trusted products.</p>
+                <h3 data-hi="गुणवत्तापूर्ण उत्पाद">Quality Products</h3>
+                <p data-hi="हम असली और भरोसेमंद उत्पाद प्रदान करते हैं।">We provide genuine and trusted products.</p>
             </div>
             <div class="card reveal-up" style="--delay:0.16s">
                 <i class="fa-solid fa-hand-holding-dollar"></i>
-                <h3>Affordable Prices</h3>
-                <p>Best quality at reasonable prices.</p>
+                <h3 data-hi="किफायती कीमतें">Affordable Prices</h3>
+                <p data-hi="उचित कीमतों में सबसे अच्छी गुणवत्ता।">Best quality at reasonable prices.</p>
             </div>
             <div class="card reveal-up" style="--delay:0.24s">
                 <i class="fa-solid fa-truck-fast"></i>
-                <h3>Fast Service</h3>
-                <p>Quick installation and repair support by experienced and technical person.</p>
+                <h3 data-hi="तेज़ सेवा">Fast Service</h3>
+                <p data-hi="अनुभवी और तकनीकी व्यक्ति द्वारा तेज़ इंस्टॉलेशन और मरम्मत सहायता।">Quick installation and repair support by experienced and technical person.</p>
             </div>
         </div>
     </section>
 
     <!-- Brands -->
     <section id="brands">
-        <p class="eyebrow center">Our Partners</p>
-        <h2>Brands We Deal In</h2>
+        <p class="eyebrow center" data-hi="हमारे पार्टनर">Our Partners</p>
+        <h2 data-hi="हम जिन ब्रांड्स के साथ काम करते हैं">Brands We Deal In</h2>
 
         <div class="brands">
             <img src="logos/tata.png" alt="Tata Power Solar" loading="lazy" onerror="gewImgFallback(this,'Tata Power Solar','logo')">
@@ -350,16 +361,16 @@
 
     <!-- Contact -->
     <section id="contact">
-        <p class="eyebrow center">Get In Touch</p>
-        <h2>Contact Us</h2>
+        <p class="eyebrow center" data-hi="संपर्क करें">Get In Touch</p>
+        <h2 data-hi="हमसे संपर्क करें">Contact Us</h2>
 
         <div class="contact-wrap">
             <div class="contact-details-card reveal-up">
-                <h3>Get In Touch</h3>
+                <h3 data-hi="संपर्क करें">Get In Touch</h3>
                 <p class="copy-item" role="button" tabindex="0" data-copy="+919927051646" data-type="phone"><i class="fa-solid fa-phone"></i> +91 9927051646</p>
                 <p class="copy-item" role="button" tabindex="0" data-copy="anshulgoelgew@gmail.com" data-type="email"><i class="fa-solid fa-envelope"></i> anshulgoelgew@gmail.com</p>
                 <p><i class="fa-solid fa-location-dot"></i> Goel Electric Work, Bisauli Gate, Chandausi, Sambhal, Uttar Pradesh</p>
-                <p class="contact-note">Chandausi mein trusted solar, inverter, battery aur stabilizer service ke liye humse contact karein.</p>
+                <p class="contact-note" data-hi="चंदौसी में भरोसेमंद सोलर, इन्वर्टर, बैटरी और स्टेबलाइज़र सेवा के लिए हमसे संपर्क करें।">Chandausi mein trusted solar, inverter, battery aur stabilizer service ke liye humse contact karein.</p>
             </div>
 
             <div class="location-card reveal-up" style="--delay:0.1s">
@@ -368,37 +379,37 @@
                     <div class="map-label">Our Location</div>
                 </div>
                 <div class="location-info">
-                    <h3>Visit Our Shop</h3>
+                    <h3 data-hi="हमारी दुकान पर आएं">Visit Our Shop</h3>
                     <p><strong>Goel Electric Work</strong><br>Bisauli Gate, Chandausi<br>Sambhal, Uttar Pradesh</p>
                     <div class="contact-actions">
-                        <a href="tel:+919927051646" class="mini-btn">Call Now</a>
-                        <button type="button" id="directionsBtn" class="mini-btn outline">Get Directions</button>
+                        <a href="tel:+919927051646" class="mini-btn" data-hi="अभी कॉल करें">Call Now</a>
+                        <button type="button" id="directionsBtn" class="mini-btn outline" data-hi="दिशा-निर्देश पाएं">Get Directions</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="lead-form reveal-up">
-            <h3>Free Quote Lein</h3>
+            <h3 data-hi="मुफ़्त कोटेशन लें">Free Quote Lein</h3>
 
             <form id="quoteForm">
-                <input type="text" id="name" placeholder="Your Name" required>
-                <input type="tel" id="phone" placeholder="Phone Number" required>
-                <input type="text" id="address" placeholder="Your Address" required>
+                <input type="text" id="name" placeholder="Your Name" data-hi-placeholder="आपका नाम" required>
+                <input type="tel" id="phone" placeholder="Phone Number" data-hi-placeholder="फ़ोन नंबर" required>
+                <input type="text" id="address" placeholder="Your Address" data-hi-placeholder="आपका पता" required>
                 <input type="text" id="city" value="Chandausi" readonly>
 
                 <select id="service" required>
-                    <option value="">Select Service</option>
-                    <option value="Solar">Solar</option>
-                    <option value="Inverter">Inverter</option>
-                    <option value="Battery">Battery</option>
-                    <option value="Stabilizer">Stabilizer</option>
+                    <option value="" data-hi="सेवा चुनें">Select Service</option>
+                    <option value="Solar" data-hi="सोलर">Solar</option>
+                    <option value="Inverter" data-hi="इन्वर्टर">Inverter</option>
+                    <option value="Battery" data-hi="बैटरी">Battery</option>
+                    <option value="Stabilizer" data-hi="स्टेबलाइज़र">Stabilizer</option>
                 </select>
 
-                <input type="text" id="capacity" placeholder="Capacity (e.g. 3kW / 150Ah / 1100VA) - Optional">
-                <textarea id="message" placeholder="Message"></textarea>
+                <input type="text" id="capacity" placeholder="Capacity (e.g. 3kW / 150Ah / 1100VA) - Optional" data-hi-placeholder="क्षमता (जैसे 3kW / 150Ah / 1100VA) - वैकल्पिक">
+                <textarea id="message" placeholder="Message" data-hi-placeholder="संदेश"></textarea>
 
-                <button type="submit" class="btn">WhatsApp Par Send Karein</button>
+                <button type="submit" class="btn" data-hi="व्हाट्सएप पर भेजें">WhatsApp Par Send Karein</button>
             </form>
         </div>
 
@@ -410,8 +421,8 @@
         <h2>Goel Electric Work</h2>
         <p>📞 +91 9927051646</p>
         <p>📍 Bisauli Gate, Chandausi, Sambhal, Uttar Pradesh</p>
-        <p>🕒 Mon - Sat | 10:30 AM - 8:00 PM</p>
-        <p class="footer-copyright">© 2026 Goel Electric Work. All Rights Reserved.</p>
+        <p data-hi="🕒 सोम - शनि | सुबह 10:30 - शाम 8:00">🕒 Mon - Sat | 10:30 AM - 8:00 PM</p>
+        <p class="footer-copyright" data-hi="© 2026 गोयल इलेक्ट्रिक वर्क। सर्वाधिकार सुरक्षित।">© 2026 Goel Electric Work. All Rights Reserved.</p>
     </footer>
 
     <a href="tel:+919927051646" class="call-btn" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>

@@ -26,6 +26,79 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* ==========================================================
+   DARK MODE — swaps the semantic tokens so most of the site
+   (which already reads its colours from these variables)
+   flips automatically. A short list of explicit card
+   backgrounds below covers the few places that used a literal
+   #fff instead of a variable.
+   ========================================================== */
+/* ==========================================================
+   DARK MODE
+   ----------------------------------------------------------
+   Only the tokens that are used exclusively for the light page
+   background and body copy get swapped here. --navy-900/800/950
+   and --gold-* are deliberately left untouched: they're already
+   used as dark, brand-coloured backgrounds throughout (hero,
+   footer, CTA cards, header) which should look the same in both
+   themes, not flip to light. A short list below covers the
+   handful of hardcoded #fff card backgrounds and the headings
+   that need to flip to a light colour now that their card
+   background has gone dark.
+   ========================================================== */
+body.dark-mode{
+    --ivory-50:#0b1424;
+    --ivory-100:#101c30;
+    --slate-700:#c4cfe0;
+    --slate-600:#a3b0c7;
+    --slate-400:#8a97b0;
+    --shadow-soft:0 20px 45px rgba(0,0,0,0.4);
+    --shadow-strong:0 30px 70px rgba(0,0,0,0.55);
+    transition:background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .director-card,
+body.dark-mode .card,
+body.dark-mode .process-card,
+body.dark-mode .contact-details-card,
+body.dark-mode .location-card,
+body.dark-mode .lead-form,
+body.dark-mode .gew-modal{
+    background:#131f36;
+}
+
+body.dark-mode .trust-card{
+    background:rgba(19,31,54,0.85);
+    border-color:rgba(255,255,255,0.08);
+}
+
+/* headings that fall back to the default navy heading colour need
+   to flip to a light colour now that their card/section background
+   has gone dark (h1 is excluded on purpose — the only h1s on the
+   page are the hero title and the intro logo, both already forced
+   to a light colour of their own regardless of theme) */
+body.dark-mode h2,
+body.dark-mode h3{
+    color:#eef2f9;
+}
+
+body.dark-mode .mini-btn.outline{
+    color:#eef2f9;
+    border-color:#3a4a6b;
+}
+
+body.dark-mode .lead-form input,
+body.dark-mode .lead-form select,
+body.dark-mode .lead-form textarea{
+    background:#0e1728;
+    border-color:#22314e;
+    color:var(--slate-700);
+}
+
+body.dark-mode .repair-box{
+    border-color:#22314e;
+}
+
 *{
     margin:0;
     padding:0;
@@ -303,6 +376,67 @@ nav ul li a{
 nav ul li a:hover, nav ul li a.active{
     color:#02040c;
     background:var(--gold-300);
+}
+
+/* ---------- theme + language toggle buttons ---------- */
+.header-controls{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-left:auto;
+    margin-right:16px;
+}
+
+.icon-toggle{
+    width:36px;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(247,249,252,0.1);
+    border:1px solid rgba(247,249,252,0.28);
+    color:#f7f9fc;
+    font-size:14px;
+    border-radius:50%;
+    cursor:pointer;
+    transition:0.25s var(--ease);
+}
+.icon-toggle:hover{ background:rgba(247,249,252,0.22); }
+
+.lang-toggle{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    height:36px;
+    padding:0 14px;
+    background:rgba(247,249,252,0.1);
+    border:1px solid rgba(247,249,252,0.28);
+    color:#f7f9fc;
+    font-size:14px;
+    font-weight:700;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.25s var(--ease);
+    font-family:'Inter', sans-serif;
+}
+.lang-toggle span{ font-size:14px; line-height:1; }
+.lang-toggle:hover{ background:rgba(247,249,252,0.22); }
+.lang-toggle.active{
+    background:var(--gold-300);
+    border-color:var(--gold-300);
+    color:#02040c;
+}
+
+@media (max-width:768px){
+    .header-controls{ margin-right:8px; gap:6px; }
+    .icon-toggle{ width:34px; height:34px; font-size:13px; }
+    .lang-toggle{ height:34px; padding:0 11px; font-size:13px; }
+}
+@media (max-width:400px){
+    .header-controls{ gap:5px; }
+    .icon-toggle{ width:32px; height:32px; }
+    .lang-toggle{ height:32px; padding:0 9px; font-size:12px; }
+    .lang-toggle i{ display:none; }
 }
 
 .nav-toggle{
