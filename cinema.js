@@ -88,29 +88,44 @@ if(skipBtn){
 }
 
 if(soundBtn && window.GEWAudio){
-    window.GEWAudio.armAutoResume();
-    soundBtn.addEventListener("click", () => {
-        const isMuted = window.GEWAudio.toggleMute();
-        soundBtn.setAttribute("aria-pressed", String(isMuted));
-        soundBtn.innerHTML = isMuted
-            ? '<i class="fa-solid fa-volume-xmark"></i>'
-            : '<i class="fa-solid fa-volume-high"></i>';
-        soundBtn.classList.remove("needs-tap");
+    const audioEngine = window.GEWAudio;
+    audioEngine.armAutoResume();
+    const ctx0 = audioEngine.ensureContext();
+
+    // Keep the button's icon + "Tap for sound" hint in sync with what's
+    // actually true: sound is only really playing once the AudioContext
+    // has been unlocked by a gesture AND isn't manually muted.
+    function syncSoundUI(){
+        const ctx = audioEngine.ctx;
+        const isPlaying = ctx && ctx.state === "running" && !audioEngine.muted;
+        soundBtn.setAttribute("aria-pressed", String(!isPlaying));
+        soundBtn.innerHTML = isPlaying
+            ? '<i class="fa-solid fa-volume-high"></i>'
+            : '<i class="fa-solid fa-volume-xmark"></i>';
+        soundBtn.classList.toggle("needs-tap", !isPlaying && !introEnded);
+    }
+    syncSoundUI();
+    if(ctx0){ ctx0.addEventListener("statechange", syncSoundUI); }
+
+    soundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const ctx = audioEngine.ensureContext();
+        if(ctx && ctx.state !== "running"){
+            // First-ever tap: this *is* the unlock. Just start it — do not
+            // treat it as a mute toggle (that was the bug: tapping used to
+            // mute a track that hadn't even started yet, so it looked like
+            // sound "turned off" and needed a second tap to come back).
+            audioEngine.resume();
+        } else {
+            audioEngine.toggleMute();
+        }
+        syncSoundUI();
     });
 
-    // Some browsers block audio from starting until the visitor taps
-    // anywhere — turn that into an inviting little pulse on the sound
-    // button instead of leaving it silently broken. Clears itself the
-    // instant audio actually starts, from a tap anywhere on the page.
-    setTimeout(() => {
-        const ctx = window.GEWAudio.ctx;
-        if(ctx && ctx.state !== "running" && !introEnded){
-            soundBtn.classList.add("needs-tap");
-        }
-    }, 900);
-    const clearTapHint = () => soundBtn.classList.remove("needs-tap");
+    // A tap anywhere else on the page also unlocks audio — refresh the
+    // button so it reflects that immediately, however sound got started.
     ["pointerdown", "touchstart", "click", "keydown"].forEach(evt => {
-        window.addEventListener(evt, clearTapHint, { passive: true, capture: true });
+        window.addEventListener(evt, () => setTimeout(syncSoundUI, 60), { passive: true, capture: true });
     });
 }
 
