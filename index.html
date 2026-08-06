@@ -17,16 +17,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- Three.js (used only for the one-time cinematic intro) -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
-    }
-    </script>
 </head>
 
 <body>
@@ -35,19 +25,20 @@
          the server yet (gallery/*, logos/*). Shows a clean labelled card
          instead of a broken-image icon so the page never looks unfinished. -->
     <script src="img-fallback.js"></script>
-    <script src="audio.js"></script>
     <script src="theme-lang.js"></script>
 
     <!-- ============================================= -->
-    <!-- CINEMATIC INTRO — real-time 3D short film       -->
-    <!-- plays once ever, then never again                -->
+    <!-- VIDEO INTRO — plays the brand intro video       -->
+    <!-- once per visit, holds on the closing logo frame -->
+    <!-- a little longer so it can be read comfortably,   -->
+    <!-- then fades into the site                          -->
     <!-- ============================================= -->
     <div id="cinema" aria-hidden="true">
-        <canvas id="cinema-canvas"></canvas>
+        <video id="cinema-video" src="media/goel-intro.mp4" playsinline webkit-playsinline muted autoplay preload="auto"></video>
 
         <div id="cinema-loading">
             <span class="cinema-spinner"></span>
-            <span>Loading cinematic experience…</span>
+            <span>Loading…</span>
         </div>
 
         <div id="cinema-vignette"></div>
@@ -430,7 +421,7 @@
 
     </div><!-- /#site -->
 
-    <script type="module" src="cinema.js"></script>
+    <script src="cinema.js"></script>
     <script src="main.js"></script>
 
 </body>
