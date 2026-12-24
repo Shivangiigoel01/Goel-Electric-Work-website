@@ -161,7 +161,7 @@ a{ color:inherit; }
    those aspect ratios shows the whole frame at (or below) its native
    resolution instead of upscaling it — no crop, no blur. #cinema's
    background already fills in the letterboxed edges. */
-@media (max-aspect-ratio:4/5){
+@media (max-aspect-ratio:4/3){
     #cinema-video{
         object-fit:contain;
     }

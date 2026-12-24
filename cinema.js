@@ -8,7 +8,7 @@
    video fails to load/play for any reason.
    ========================================================================== */
 
-const HOLD_SECONDS = 3;     // how long the "GOEL ELECTRIC WORK" card stays up
+const HOLD_SECONDS = 1;     // pause on the closing brand frame (already in the video)
 const FADE_SECONDS = 0.9;   // cross-fade into the website
 
 const cinema = document.getElementById("cinema");
@@ -70,7 +70,6 @@ if(video && cinema && !reduceMotion){
     // Video visually ends — bring in the "GOEL ELECTRIC WORK" card over
     // the closing frame, hold it so it's easy to read, then fade to site.
     video.addEventListener("ended", () => {
-        if(logoOverlay) logoOverlay.classList.add("show");
         setTimeout(endIntro, HOLD_SECONDS * 1000);
     });
 
