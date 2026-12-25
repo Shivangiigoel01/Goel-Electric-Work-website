@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -108,14 +108,14 @@
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#contact" class="btn" data-hi="मुफ़्त सलाह लें">Free Consultation Lein</a>
+                    <a href="#contact" class="btn" data-hi="मुफ़्त कोटेशन लें">Free Quote Lein</a>
                     <a href="tel:+919927051646" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> <span data-hi="अभी कॉल करें">Call Now</span></a>
                 </div>
             </div>
 
             <div class="hero-media reveal-up" style="--delay:0.15s">
                 <div class="hero-image-frame">
-                    <img src="gallery/hero.png" alt="Solar powered modern Indian home by Goel Electric Work" onerror="gewImgFallback(this,'Goel Electric Work','photo')">
+                    <img src="gallery/hero.webp" width="1536" height="942" alt="Solar powered modern Indian home by Goel Electric Work" onerror="gewImgFallback(this,'Goel Electric Work','photo')">
                 </div>
                 <div class="hero-badge">
                     <i class="fa-solid fa-award"></i>
@@ -228,21 +228,25 @@
                 <i class="fa-solid fa-solar-panel"></i>
                 <h3 data-hi="सोलर पैनल">Solar Panels</h3>
                 <p data-hi="घर, दुकान और व्यवसाय के लिए भरोसेमंद सोलर पावर समाधान।">Reliable solar power solutions for homes, shops and businesses.</p>
+                <a class="wa-price" href="https://wa.me/919927051646?text=Namaste%2C%20mujhe%20Solar%20Panels%20ka%20price%20jaanna%20hai." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-hi="व्हाट्सएप पर कीमत पूछें">WhatsApp Par Price Poochein</span></a>
             </div>
             <div class="card reveal-up" style="--delay:0.08s">
                 <i class="fa-solid fa-bolt"></i>
                 <h3 data-hi="इन्वर्टर">Inverters</h3>
                 <p data-hi="भरोसेमंद बैकअप के साथ हाई परफॉरमेंस इन्वर्टर।">High performance inverters with reliable backup.</p>
+                <a class="wa-price" href="https://wa.me/919927051646?text=Namaste%2C%20mujhe%20Inverter%20ka%20price%20jaanna%20hai." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-hi="व्हाट्सएप पर कीमत पूछें">WhatsApp Par Price Poochein</span></a>
             </div>
             <div class="card reveal-up" style="--delay:0.16s">
                 <i class="fa-solid fa-car-battery"></i>
                 <h3 data-hi="बैटरी">Batteries</h3>
                 <p data-hi="लंबी उम्र और बेहतरीन प्रदर्शन वाली मजबूत बैटरियां।">Durable batteries with long life and excellent performance.</p>
+                <a class="wa-price" href="https://wa.me/919927051646?text=Namaste%2C%20mujhe%20Battery%20ka%20price%20jaanna%20hai." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-hi="व्हाट्सएप पर कीमत पूछें">WhatsApp Par Price Poochein</span></a>
             </div>
             <div class="card reveal-up" style="--delay:0.24s">
                 <i class="fa-solid fa-plug-circle-bolt"></i>
                 <h3 data-hi="स्टेबलाइज़र">Stabilizers</h3>
                 <p data-hi="अपने उपकरणों को वोल्टेज उतार-चढ़ाव से सुरक्षित रखें।">Protect your appliances from voltage fluctuations.</p>
+                <a class="wa-price" href="https://wa.me/919927051646?text=Namaste%2C%20mujhe%20Stabilizer%20ka%20price%20jaanna%20hai." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-hi="व्हाट्सएप पर कीमत पूछें">WhatsApp Par Price Poochein</span></a>
             </div>
         </div>
 
@@ -384,11 +388,16 @@
             <h3 data-hi="मुफ़्त कोटेशन लें">Free Quote Lein</h3>
 
             <form id="quoteForm">
+                <label for="name" data-hi="आपका नाम">Your Name</label>
                 <input type="text" id="name" placeholder="Your Name" data-hi-placeholder="आपका नाम" required>
+                <label for="phone" data-hi="फ़ोन नंबर">Phone Number</label>
                 <input type="tel" id="phone" placeholder="Phone Number" data-hi-placeholder="फ़ोन नंबर" required>
+                <label for="address" data-hi="आपका पता">Your Address</label>
                 <input type="text" id="address" placeholder="Your Address" data-hi-placeholder="आपका पता" required>
+                <label for="city" data-hi="शहर">City</label>
                 <input type="text" id="city" value="Chandausi" readonly>
 
+                <label for="service" data-hi="सेवा">Service</label>
                 <select id="service" required>
                     <option value="" data-hi="सेवा चुनें">Select Service</option>
                     <option value="Solar" data-hi="सोलर">Solar</option>
@@ -397,7 +406,9 @@
                     <option value="Stabilizer" data-hi="स्टेबलाइज़र">Stabilizer</option>
                 </select>
 
+                <label for="capacity" data-hi="क्षमता (वैकल्पिक)">Capacity (Optional)</label>
                 <input type="text" id="capacity" placeholder="Capacity (e.g. 3kW / 150Ah / 1100VA) - Optional" data-hi-placeholder="क्षमता (जैसे 3kW / 150Ah / 1100VA) - वैकल्पिक">
+                <label for="message" data-hi="संदेश">Message</label>
                 <textarea id="message" placeholder="Message" data-hi-placeholder="संदेश"></textarea>
 
                 <button type="submit" class="btn" data-hi="व्हाट्सएप पर भेजें">WhatsApp Par Send Karein</button>
