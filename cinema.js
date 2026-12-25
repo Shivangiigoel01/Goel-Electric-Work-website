@@ -8,7 +8,7 @@
    video fails to load/play for any reason.
    ========================================================================== */
 
-const HOLD_SECONDS = 1;     // pause on the closing brand frame (already in the video)
+const HOLD_SECONDS = 4;     // pause on the closing brand frame before the website opens
 const FADE_SECONDS = 0.9;   // cross-fade into the website
 
 const cinema = document.getElementById("cinema");
@@ -53,7 +53,7 @@ function endIntro(){
 // issue on some odd device, etc).
 const safetyTimer = setTimeout(() => {
     if(document.body.classList.contains("intro-active")) endIntro();
-}, 18000);
+}, 22000);
 
 if(video && cinema && !reduceMotion){
 
